@@ -1,0 +1,60 @@
+﻿<Window x:Class="TaskManager.TaskWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TaskManager"
+        mc:Ignorable="d"
+        Title="TaskWindow" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Задача"
+               FontSize="16"
+               FontWeight="Bold"
+               Margin="0,0,0,10"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,5">
+            <TextBlock Text="Название:" Width="90" VerticalAlignment="Center"/>
+            <TextBox x:Name="TitleTextBox" Width="250"/>
+        </StackPanel>
+
+        <!-- Описание -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,5">
+            <TextBlock Text="Описание:" Width="90" VerticalAlignment="Top"/>
+            <TextBox x:Name="DescriptionTextBox"
+                 Width="250"
+                 Height="80"
+                 TextWrapping="Wrap"
+                 AcceptsReturn="True"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,5">
+            <TextBlock Text="Статус:" Width="90" VerticalAlignment="Center"/>
+            <ComboBox x:Name="StatusComboBox" Width="150"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="0,5">
+            <TextBlock Text="Пользователь:" Width="90" VerticalAlignment="Center"/>
+            <ComboBox x:Name="UserComboBox" Width="150" DisplayMemberPath="Name"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="5" Orientation="Horizontal"
+                HorizontalAlignment="Right"
+                Margin="0,10,0,0">
+            <Button Content="Сохранить"
+                Width="90"
+                Margin="0,0,10,0"
+                Click="SaveButton_Click"/>
+            <Button Content="Отмена"
+                Width="90"
+                Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
